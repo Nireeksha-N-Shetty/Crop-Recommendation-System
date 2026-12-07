@@ -66,7 +66,7 @@ The following values are taken from the model comparison output saved in the upl
 
 **Selected model: Random Forest Classifier**
 
-Random Forest was selected as the best model by the notebook's F1-score-based comparison. Its recorded test accuracy is **99.5%**, and its test macro F1-score is **0.995**.
+Random Forest was selected for the Streamlit application based on the model evaluation results. It achieved a test accuracy of **99.5%** and a macro F1-score of **0.995**.
 
 These are results from the notebook's 80:20 test split; performance on new real-world data may differ.
 
@@ -138,8 +138,6 @@ Crop-Recommendation-System/
 ## Installation and Run Instructions
 
 ### 1. Clone the repository
-
-Replace the URL below with your actual GitHub repository URL.
 
 ```bash
 git clone https://github.com/Nireeksha-N-Shetty/Crop-Recommendation-System.git
