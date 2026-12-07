@@ -32,7 +32,7 @@ The dataset contains 22 crop categories, with 100 records for each category. In 
 1. Loaded the crop recommendation dataset using Pandas.
 2. Explored the dataset structure, data types, statistical summary, crop counts, missing values, and duplicate records.
 3. Visualized the data using a crop-count bar chart, correlation heatmap, box plot, and confusion matrix.
-4. Removed duplicate and missing rows and normalized crop labels by converting them to lowercase and trimming extra spaces.
+4. Verified that the dataset contains no missing values or duplicate records and normalized crop labels.
 5. Separated the seven input features from the target column (`label`).
 6. Split the data into training and testing sets using an 80:20 ratio, `random_state=42`, and stratified sampling.
 7. Applied `StandardScaler` for models that require feature scaling.
@@ -58,7 +58,7 @@ The following values are taken from the model comparison output saved in the upl
 | Model | Accuracy | Precision | Recall | F1-score |
 |---|---:|---:|---:|---:|
 | Random Forest | 99.5% | 99.6% | 99.5% | 99.5% |
-| Gaussian Naive Bayes | 99.5% | 99.6% | 99.5% | 99.5% |
+| Naive Bayes | 99.5% | 99.6% | 99.5% | 99.5% |
 | SVM | 98.4% | 98.6% | 98.4% | 98.4% |
 | Decision Tree | 98.0% | 98.1% | 98.0% | 97.9% |
 | KNN | 98.0% | 98.0% | 98.0% | 97.9% |
@@ -116,7 +116,7 @@ The application provides a simple interface for entering soil and weather measur
 Arrange your GitHub repository as follows:
 
 ```text
-Smart-Crop-Recommendation-System/
+Crop-Recommendation-System/
 │
 ├── app.py
 ├── crop_model.pkl
@@ -142,13 +142,13 @@ Smart-Crop-Recommendation-System/
 Replace the URL below with your actual GitHub repository URL.
 
 ```bash
-https://github.com/Nireeksha-N-Shetty/Crop-Recommendation-System
+git clone https://github.com/Nireeksha-N-Shetty/Crop-Recommendation-System.git
 ```
 
 ### 2. Open the project folder
 
 ```bash
-cd Smart-Crop-Recommendation-System
+cd Crop-Recommendation-System
 ```
 
 ### 3. Create and activate a virtual environment (recommended)
