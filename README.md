@@ -2,15 +2,25 @@
 
 A machine learning application that recommends a suitable crop based on soil nutrient values and environmental conditions. The project includes data analysis, model comparison, a trained Random Forest classifier, and a Streamlit web application.
 
-## Project Overview
+**Application:** Streamlit  
+**Dataset:** [Crop Recommendation Dataset – Kaggle](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset)  
+**Deployment:** Not deployed yet
+
+## 📌 Project Overview
 
 Choosing a suitable crop depends on soil nutrients and local environmental conditions. This project uses seven input features to predict one of 22 crop categories from the supplied Crop Recommendation dataset.
 
-**Application:** Streamlit  
-**Dataset:** [Crop Recommendation Dataset on Kaggle](https://www.kaggle.com/datasets/atharvaingle/crop-recommendation-dataset)  
-**Deployment:** Not deployed yet
+The application accepts soil nutrient values and environmental measurements and provides a crop recommendation using a trained machine learning model.
 
-## Dataset
+## 🎯 Problem Statement
+
+Selecting a suitable crop is important for agricultural productivity. Soil nutrients and environmental conditions play an important role in determining which crops are suitable for cultivation.
+
+This project uses machine learning classification algorithms to recommend a suitable crop based on soil nutrient values and environmental conditions.
+
+## 📊 Dataset
+
+The project uses the Crop Recommendation dataset from Kaggle.
 
 The dataset contains **2,200 records**, **7 input features**, and **1 target column**.
 
@@ -27,7 +37,7 @@ The dataset contains **2,200 records**, **7 input features**, and **1 target col
 
 The dataset contains 22 crop categories, with 100 records for each category. In the uploaded CSV, no missing values or duplicate rows were found.
 
-## Project Workflow
+## ⚙️ Project Workflow
 
 1. Loaded the crop recommendation dataset using Pandas.
 2. Explored the dataset structure, data types, statistical summary, crop counts, missing values, and duplicate records.
@@ -40,7 +50,7 @@ The dataset contains 22 crop categories, with 100 records for each category. In 
 9. Evaluated the models using accuracy, precision, recall, F1-score, and a confusion matrix.
 10. Selected the Random Forest model and saved the trained model for the Streamlit application.
 
-## Models Compared
+## 🤖 Models Compared
 
 The notebook compares the following six machine learning algorithms:
 
@@ -51,91 +61,120 @@ The notebook compares the following six machine learning algorithms:
 - K-Nearest Neighbors (KNN)
 - Logistic Regression
 
-## Model Results
+## 📈 Model Results
 
-The following values are taken from the model comparison output saved in the uploaded notebook.
+The following values are taken from the model comparison results provided for this project.
 
 | Model | Accuracy | Precision | Recall | F1-score |
 |---|---:|---:|---:|---:|
 | Random Forest | 99.5% | 99.6% | 99.5% | 99.5% |
-| Naive Bayes | 99.5% | 99.6% | 99.5% | 99.5% |
+| Gaussian Naive Bayes | 99.5% | 99.6% | 99.5% | 99.5% |
 | SVM | 98.4% | 98.6% | 98.4% | 98.4% |
 | Decision Tree | 98.0% | 98.1% | 98.0% | 97.9% |
 | KNN | 98.0% | 98.0% | 98.0% | 97.9% |
 | Logistic Regression | 97.3% | 97.4% | 97.3% | 97.2% |
 
-**Selected model: Random Forest Classifier**
+**Selected Model: Random Forest Classifier**
 
 Random Forest was selected for the Streamlit application based on the model evaluation results. It achieved a test accuracy of **99.5%** and a macro F1-score of **0.995**.
 
-These are results from the notebook's 80:20 test split; performance on new real-world data may differ.
+These results are from the notebook's 80:20 test split. Performance on new real-world data may differ.
 
-## Data Visualizations
+## 📉 Data Visualizations
 
-Place the four supplied chart images in an `images` folder using these filenames:
+The project includes visualizations to understand the dataset and evaluate model performance.
 
 ### 1. Crop Distribution
 
-![Number of samples per crop](images/crop_distribution.png)
+![Crop Distribution](images/crop_distribution.png)
 
-The chart shows 100 samples for each of the 22 crop categories, indicating a balanced dataset.
+The chart shows the number of samples available for each of the 22 crop categories.
 
 ### 2. Feature Correlation Heatmap
 
-![Correlation between features](images/correlation_heatmap.png)
+![Feature Correlation Heatmap](images/correlation_heatmap.png)
 
 The heatmap displays the pairwise correlations among the seven numerical input features.
 
 ### 3. Feature Box Plot
 
-![Box plot of crop recommendation features](images/feature_boxplot.png)
+![Feature Box Plot](images/feature_boxplot.png)
 
 The box plot helps examine the distributions and potential outliers in the numerical features.
 
 ### 4. Confusion Matrix
 
-![Crop recommendation confusion matrix](images/confusion_matrix.png)
+![Confusion Matrix](images/confusion_matrix.png)
 
 The confusion matrix compares the actual crop labels with the labels predicted by the selected model.
 
-## Streamlit Application
+## 💻 Streamlit Application
 
-The application provides a simple interface for entering soil and weather measurements and receiving a crop prediction.
+The project includes a Streamlit web application that provides a simple interface for entering soil and environmental measurements and receiving a crop prediction.
 
 ### Application Features
 
 - Enter Nitrogen, Phosphorus, and Potassium values.
 - Enter soil pH.
-- Enter temperature, humidity, and rainfall values.
+- Enter temperature.
+- Enter humidity.
+- Enter rainfall.
 - Generate a crop recommendation using the trained Random Forest model.
 - View the model's prediction confidence when probability estimates are available.
 - Reset the input values to their defaults.
 
-## Project Structure
+### Application Screenshot
 
-Arrange your GitHub repository as follows:
+![Smart Crop Recommendation System – Streamlit Application](images/app_screenshot.png)
+
+The screenshot shows the user interface of the crop recommendation application.
+
+## 📁 Project Structure
+
+The GitHub repository is organised as follows:
 
 ```text
 Crop-Recommendation-System/
 │
-├── app.py
-├── crop_model.pkl
-├── crop_scaler.pkl
-├── Crop Recommendation Project.ipynb
-├── Crop_recommendation.csv
-├── requirements.txt
-├── README.md
+├── app/
+│   ├── README.md
+│   ├── app.py
+│   ├── crop_model.pkl
+│   └── crop_scaler.pkl
 │
-└── images/
-    ├── crop_distribution.png
-    ├── correlation_heatmap.png
-    ├── feature_boxplot.png
-    └── confusion_matrix.png
+├── data/
+│   ├── Crop_recommendation.csv
+│   └── README.md
+│
+├── images/
+│   ├── README.md
+│   ├── confusion_matrix.png
+│   ├── correlation_heatmap.png
+│   ├── crop_distribution.png
+│   ├── feature_boxplot.png
+│   └── app_screenshot.png
+│
+├── .gitignore
+├── Crop Recommendation Project.ipynb
+├── README.md
+└── requirements.txt
 ```
 
-`crop_scaler.pkl` is saved by the notebook for the model-training workflow. The current `app.py` loads and uses `crop_model.pkl` directly; it does not load the scaler.
+### Important Files
 
-## Installation and Run Instructions
+- **app/app.py:** Streamlit application.
+- **app/crop_model.pkl:** Saved Random Forest model used by the application.
+- **app/crop_scaler.pkl:** Saved scaler from the model-training workflow.
+- **data/Crop_recommendation.csv:** Crop recommendation dataset.
+- **Crop Recommendation Project.ipynb:** Jupyter Notebook containing the project implementation and model comparison.
+- **images/:** Contains the project visualizations and application screenshot.
+- **requirements.txt:** Contains the required Python libraries.
+
+The current `app.py` loads and uses `crop_model.pkl` directly. It does not load the scaler.
+
+## 🚀 Installation and Run Instructions
+
+Follow these steps to run the project on your local computer.
 
 ### 1. Clone the repository
 
@@ -149,12 +188,15 @@ git clone https://github.com/Nireeksha-N-Shetty/Crop-Recommendation-System.git
 cd Crop-Recommendation-System
 ```
 
-### 3. Create and activate a virtual environment (recommended)
-
-Windows:
+### 3. Create a virtual environment (recommended)
 
 ```bash
 python -m venv venv
+```
+
+Activate the environment on Windows:
+
+```bash
 venv\Scripts\activate
 ```
 
@@ -166,15 +208,19 @@ pip install -r requirements.txt
 
 ### 5. Run the Streamlit application
 
+Run this command from the main project folder:
+
 ```bash
-python -m streamlit run app.py
+python -m streamlit run app/app.py
 ```
 
-The application will open in your default web browser. Keep `crop_model.pkl` in the same folder as `app.py`.
+The application will open in your default web browser.
 
-## Requirements
+**Note:** Keep `app.py` and `crop_model.pkl` together inside the `app` folder.
 
-Create a file named `requirements.txt` in the project folder with the following dependencies:
+## 📦 Requirements
+
+The project uses the following Python libraries:
 
 ```text
 streamlit
@@ -187,20 +233,20 @@ seaborn
 jupyter
 ```
 
-The saved model was created with scikit-learn 1.3.0. Using the same scikit-learn version is recommended when loading the pickle model. Use a Python version compatible with that scikit-learn release.
+The saved model was created with scikit-learn 1.3.0. Using the same scikit-learn version is recommended when loading the saved model. Use a compatible Python version.
 
-## Tools and Technologies
+## 🛠️ Tools and Technologies
 
-- **Programming language:** Python
-- **Data handling:** Pandas, NumPy
-- **Machine learning:** Scikit-learn
-- **Data visualization:** Matplotlib, Seaborn
-- **Model persistence:** Joblib
+- **Programming Language:** Python
+- **Data Handling:** Pandas, NumPy
+- **Machine Learning:** Scikit-learn
+- **Data Visualization:** Matplotlib, Seaborn
+- **Model Persistence:** Joblib
 - **Application:** Streamlit
-- **Development environment:** Jupyter Notebook
-- **Version control:** Git and GitHub
+- **Development Environment:** Jupyter Notebook
+- **Version Control:** Git and GitHub
 
-## Limitations and Future Improvements
+## 🔮 Limitations and Future Improvements
 
 - Add support for crop names and information in regional languages such as Kannada, Malayalam, and Hindi.
 - Add fertilizer recommendations based on soil nutrient values.
@@ -208,11 +254,13 @@ The saved model was created with scikit-learn 1.3.0. Using the same scikit-learn
 - Evaluate the model using additional data collected from different regions and seasons.
 - Deploy the Streamlit application so that it can be accessed online.
 
-**Note:** This application provides a model-based prediction from the supplied dataset. It should be used as an informational aid, not as a replacement for local agricultural expertise or soil testing.
+## ⚠️ Note
 
-## Author
+This application provides a model-based prediction from the supplied dataset. It should be used as an informational aid, not as a replacement for local agricultural expertise or soil testing.
 
-**[Nireeksha N Shetty]**  
+## 👩‍💻 Author
+
+**Nireeksha N Shetty**  
 BCA Student  
 Dr. B. B. Hegde First Grade College, Kundapura
 
@@ -221,4 +269,3 @@ Project developed during AI/ML Project Training at MSDC, School of IT Skills (20
 ---
 
 🌾 **Technology for Smarter Agriculture!**
-
